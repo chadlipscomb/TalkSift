@@ -1,0 +1,8 @@
+.build/
+build/
+*.xcodeproj
+.swiftpm/
+DerivedData/
+.DS_Store
+# Screenshots of test recordings: kept out of the repository.
+docs/

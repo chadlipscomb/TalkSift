@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 236" width="920" height="236" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' role="img" aria-label="Transcribing, identifying speakers, reviewing, following the speaker and exporting run on the Mac. Only the transcript text goes to Claude, which returns line numbers and titles.">
+<defs><marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9 z" fill="#9b9ba4"/></marker><marker id="hot" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9 z" fill="#f47a3a"/></marker></defs>
+<rect x="8.5" y="8.5" width="903" height="112" rx="14" fill="#26262b" stroke="#36363d"/>
+<text x="26" y="31" font-size="10" fill="#9b9ba4" font-weight="700" letter-spacing="1.2">ON YOUR MAC</text>
+<rect x="24.5" y="50.5" width="148" height="48" rx="9" fill="#1f1f23" stroke="#45454c"/>
+<text x="98.0" y="71" font-size="12.5" fill="#ededf0" font-weight="700" text-anchor="middle">Transcribe</text>
+<text x="98.0" y="87" font-size="9.8" fill="#9b9ba4" text-anchor="middle">Parakeet TDT v3, Core ML</text>
+<path d="M177 74.0 H200" stroke="#9b9ba4" stroke-width="1.5" marker-end="url(#tip)"/>
+<rect x="205.5" y="50.5" width="148" height="48" rx="9" fill="#1f1f23" stroke="#45454c"/>
+<text x="279.0" y="71" font-size="12.5" fill="#ededf0" font-weight="700" text-anchor="middle">Identify speakers</text>
+<text x="279.0" y="87" font-size="9.8" fill="#9b9ba4" text-anchor="middle">pyannote + VBx, Core ML</text>
+<rect x="386.5" y="50.5" width="148" height="48" rx="9" fill="#1f1f23" stroke="#45454c"/>
+<text x="460.0" y="71" font-size="12.5" fill="#ededf0" font-weight="700" text-anchor="middle">Review and pick</text>
+<text x="460.0" y="87" font-size="9.8" fill="#9b9ba4" text-anchor="middle">ranked, by keyboard</text>
+<path d="M539 74.0 H562" stroke="#9b9ba4" stroke-width="1.5" marker-end="url(#tip)"/>
+<rect x="567.5" y="50.5" width="148" height="48" rx="9" fill="#1f1f23" stroke="#45454c"/>
+<text x="641.0" y="71" font-size="12.5" fill="#ededf0" font-weight="700" text-anchor="middle">Follow the speaker</text>
+<text x="641.0" y="87" font-size="9.8" fill="#9b9ba4" text-anchor="middle">Vision, names painted out</text>
+<path d="M720 74.0 H743" stroke="#9b9ba4" stroke-width="1.5" marker-end="url(#tip)"/>
+<rect x="748.5" y="50.5" width="148" height="48" rx="9" fill="#1f1f23" stroke="#45454c"/>
+<text x="822.0" y="71" font-size="12.5" fill="#ededf0" font-weight="700" text-anchor="middle">Export</text>
+<text x="822.0" y="87" font-size="9.8" fill="#9b9ba4" text-anchor="middle">AVFoundation, H.264</text>
+<rect x="205.5" y="166.5" width="329" height="56" rx="9" fill="#1f1f23" stroke="#f47a3a" stroke-width="1.5"/>
+<path fill="#f47a3a" d="M227 181.5 L228.54 185.46 L232.5 187 L228.54 188.54 L227 192.5 L225.46 188.54 L221.5 187 L225.46 185.46 Z"/>
+<text x="239" y="191.5" font-size="12.5" fill="#ededf0" font-weight="700">Claude, under your own account</text>
+<text x="221" y="209" font-size="9.8" fill="#9b9ba4">finds the conversations, makes the shortlist, answers questions</text>
+<path d="M279.0 102 V161" stroke="#f47a3a" stroke-width="1.5" marker-end="url(#hot)"/>
+<path d="M460.0 162 V104" stroke="#f47a3a" stroke-width="1.5" marker-end="url(#hot)"/>
+<text x="270.0" y="147" font-size="10.5" fill="#a8a8b2" font-weight="600" text-anchor="end">transcript text only</text>
+<text x="469.0" y="147" font-size="10.5" fill="#a8a8b2" font-weight="600">line numbers and titles</text>
+</svg>

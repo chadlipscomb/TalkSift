@@ -132,21 +132,13 @@ export all run on the Mac, on Core ML, Vision and AVFoundation. The one thing
 TalkSift sends anywhere is the transcript text, which goes to Claude under
 your own account. There is no TalkSift account, no TalkSift server and no analytics.
 
-```mermaid
-flowchart LR
-    rec([Recording]) --> stt
-    subgraph mac [On your Mac]
-        stt[Transcribe] --> who[Identify speakers]
-        pick[Review and pick] --> frame[Follow faces, hide names]
-        frame --> exp[Export]
-    end
-    subgraph claude [Claude]
-        find[Find conversations, shortlist, answer questions]
-    end
-    who -- transcript text --> find
-    find -- line numbers and titles --> pick
-    exp --> clips([Clips])
-```
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/flow-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset=".github/readme/flow-light.svg">
+  <img src=".github/readme/flow-dark.svg" width="920" alt="Transcribing, identifying speakers, reviewing, following the speaker and exporting run on the Mac. Only the transcript text goes to Claude, which returns line numbers and titles.">
+</picture>
+</p>
 
 ## Install
 
@@ -256,8 +248,8 @@ swift test --disable-keychain
 ```
 
 The pipeline also runs from the command line, as `talksift-cli`: see
-[Command line](GUIDE.md#command-line) in the guide. The picture at the top of
-this page is drawn by `python3 Tools/make-readme-hero.py .github/readme`.
+[Command line](GUIDE.md#command-line) in the guide. The pictures on this page
+are drawn by `python3 Tools/make-readme-hero.py .github/readme`.
 
 ## Layout
 

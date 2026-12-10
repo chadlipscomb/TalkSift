@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 630" width="1000" height="630" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' role="img" aria-label="The TalkSift window: a ranked shortlist of clips beside a call recording, with a vertical clip that follows the person speaking.">
+<defs>
+<radialGradient id="glow" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="#ff9a3c" stop-opacity="0.30"/>
+<stop offset="0.55" stop-color="#f4573a" stop-opacity="0.10"/>
+<stop offset="1" stop-color="#f4573a" stop-opacity="0"/>
+</radialGradient>
+<filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+<feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity="0.55"/>
+</filter>
+<clipPath id="win"><rect x="10" y="14" width="790" height="560" rx="12"/></clipPath>
+<clipPath id="phone"><rect x="786" y="240" width="188" height="334" rx="15"/></clipPath>
+</defs>
+<style>
+.hl{animation:hl 10s step-end infinite}
+.crop{animation:crop 10s step-end infinite}
+.a{animation:a 10s step-end infinite}
+.b{animation:b 10s step-end infinite}
+.head{animation:head 10s linear infinite}
+.bar{animation:bar 10s linear infinite;transform-origin:794px 0}
+@keyframes hl{0%{transform:translateY(0)}14%{transform:translateY(22px)}27%{transform:translateY(44px)}40%{transform:translateY(66px)}54%{transform:translateY(88px)}70%{transform:translateY(110px)}84%{transform:translateY(132px)}}
+@keyframes crop{0%{transform:translateY(0)}40%{transform:translateY(-126px)}70%{transform:translateY(0)}}
+@keyframes a{0%{opacity:1}40%{opacity:0}70%{opacity:1}}
+@keyframes b{0%{opacity:0}40%{opacity:1}70%{opacity:0}}
+@keyframes head{from{transform:translateX(0)}to{transform:translateX(34px)}}
+@keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.hl,.crop,.a,.b,.head,.bar{animation:none}}
+</style>
+<ellipse cx="510" cy="318" rx="480" ry="300" fill="url(#glow)"/>
+<g filter="url(#shadow)"><rect x="10" y="14" width="790" height="560" rx="12" fill="#1f1f23"/></g>
+<g clip-path="url(#win)">
+<rect x="10" y="14" width="790" height="30" fill="#2b2b30"/>
+<circle cx="30" cy="29" r="5.5" fill="#ff5f57"/>
+<circle cx="48" cy="29" r="5.5" fill="#febc2e"/>
+<circle cx="66" cy="29" r="5.5" fill="#28c840"/>
+<text x="405" y="33" font-size="11.5" fill="#9b9ba4" font-weight="600" text-anchor="middle">weekly-circle.mp4</text>
+<rect x="10" y="44" width="300" height="530" fill="#232327"/>
+<rect x="20" y="54" width="280" height="28" rx="7" fill="#34343b"/>
+<path fill="#f47a3a" d="M35 62.5 L36.54 66.46 L40.5 68 L36.54 69.54 L35 73.5 L33.46 69.54 L29.5 68 L33.46 66.46 Z"/>
+<text x="47" y="72" font-size="11.5" fill="#9b9ba4">Ask for moments, like “key realizations”</text>
+<rect x="20" y="90" width="70" height="20" rx="5.5" fill="#3b3b43" stroke="#4a4a52" stroke-width="1"/><text x="55.0" y="103.8" font-size="10.5" fill="#ededf0" text-anchor="middle">Shortlist</text>
+<rect x="95" y="90" width="60" height="20" rx="5.5" fill="#3b3b43" stroke="#4a4a52" stroke-width="1"/><text x="125.0" y="103.8" font-size="10.5" fill="#ededf0" text-anchor="middle">Review</text>
+<rect x="240" y="90" width="60" height="20" rx="5.5" fill="#3b3b43" stroke="#4a4a52" stroke-width="1"/><text x="270.0" y="103.8" font-size="10.5" fill="#ededf0" text-anchor="middle">People</text>
+<rect x="10" y="118" width="300" height="1" fill="#36363d"/>
+<rect x="22" y="131" width="11" height="1.6" rx=".8" fill="#f47a3a"/>
+<rect x="22" y="135" width="11" height="1.6" rx=".8" fill="#f47a3a"/>
+<rect x="22" y="139" width="11" height="1.6" rx=".8" fill="#f47a3a"/>
+<text x="40" y="139" font-size="11.5" fill="#ededf0" font-weight="700">Best standalone clips</text>
+<text x="252" y="139" font-size="10" fill="#5aa2ff" text-anchor="end">Review</text>
+<text x="300" y="139" font-size="10" fill="#5aa2ff" text-anchor="end">Tick All</text>
+<rect x="16" y="150" width="288" height="74" rx="6" fill="#383840"/>
+<rect x="26" y="159" width="13" height="13" rx="3.5" fill="#2f7cf6"/><path d="M29.2 165.8 l2.4 2.5 l4.4 -5.2" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="170" font-size="12" fill="#f47a3a" font-weight="700">#1</text>
+<text x="69" y="170" font-size="12" fill="#ededf0" font-weight="700">Priya working her mother&#x27;s shift</text>
+<text x="48" y="186" font-size="10.5" fill="#9b9ba4">Opens on ‘I run my own design studio’ and</text>
+<text x="48" y="200" font-size="10.5" fill="#9b9ba4">lands on an old promise to her mother.</text>
+<text x="48" y="215" font-size="9.5" fill="#9b9ba4">3:21 · 1m 36s<tspan dx="7" font-size="7" dy="-0.8" fill="#ea4c78">●</tspan><tspan dx="3" dy="0.8">Priya</tspan><tspan dx="7" font-size="7" dy="-0.8" fill="#4a90f5">●</tspan><tspan dx="3" dy="0.8">Cora</tspan></text>
+<rect x="26" y="237" width="13" height="13" rx="3.5" fill="#2f7cf6"/><path d="M29.2 243.8 l2.4 2.5 l4.4 -5.2" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="248" font-size="12" fill="#f47a3a" font-weight="700">#2</text>
+<text x="69" y="248" font-size="12" fill="#ededf0" font-weight="700">Proof instead of presence</text>
+<text x="48" y="264" font-size="10.5" fill="#9b9ba4">A confession that ends on a clear reframe</text>
+<text x="48" y="278" font-size="10.5" fill="#9b9ba4">and a real laugh.</text>
+<text x="48" y="293" font-size="9.5" fill="#9b9ba4">5:24 · 1m 15s<tspan dx="7" font-size="7" dy="-0.8" fill="#35b062">●</tspan><tspan dx="3" dy="0.8">Leo</tspan><tspan dx="7" font-size="7" dy="-0.8" fill="#4a90f5">●</tspan><tspan dx="3" dy="0.8">Cora</tspan></text>
+<rect x="48" y="305" width="252" height="1" fill="#36363d"/>
+<rect x="26.5" y="315.5" width="12" height="12" rx="3.5" fill="none" stroke="#55555e" stroke-width="1"/>
+<text x="48" y="326" font-size="12" fill="#f47a3a" font-weight="700">#3</text>
+<text x="69" y="326" font-size="12" fill="#ededf0" font-weight="700">A week became an evening</text>
+<text x="48" y="342" font-size="10.5" fill="#9b9ba4">A relapse story that resolves with recovery</text>
+<text x="48" y="356" font-size="10.5" fill="#9b9ba4">in one evening instead of a week.</text>
+<text x="48" y="371" font-size="9.5" fill="#9b9ba4">0:24 · 57s<tspan dx="7" font-size="7" dy="-0.8" fill="#f08a3c">●</tspan><tspan dx="3" dy="0.8">Sam</tspan><tspan dx="7" font-size="7" dy="-0.8" fill="#4a90f5">●</tspan><tspan dx="3" dy="0.8">Cora</tspan></text>
+<rect x="48" y="383" width="252" height="1" fill="#36363d"/>
+<rect x="26.5" y="393.5" width="12" height="12" rx="3.5" fill="none" stroke="#55555e" stroke-width="1"/>
+<text x="48" y="404" font-size="12" fill="#f47a3a" font-weight="700">#4</text>
+<text x="69" y="404" font-size="12" fill="#ededf0" font-weight="700">Leo&#x27;s dad never said how he felt</text>
+<text x="48" y="420" font-size="10.5" fill="#9b9ba4">Leo sees he does the same with his own</text>
+<text x="48" y="434" font-size="10.5" fill="#9b9ba4">son, and ends on a usable idea.</text>
+<text x="48" y="449" font-size="9.5" fill="#9b9ba4">9:48 · 1m 6s<tspan dx="7" font-size="7" dy="-0.8" fill="#35b062">●</tspan><tspan dx="3" dy="0.8">Leo</tspan><tspan dx="7" font-size="7" dy="-0.8" fill="#f08a3c">●</tspan><tspan dx="3" dy="0.8">Sam</tspan></text>
+<rect x="10" y="466" width="300" height="108" fill="#2b2b30"/>
+<rect x="10" y="466" width="300" height="1" fill="#36363d"/>
+<text x="22" y="486" font-size="10.5" fill="#9b9ba4">2 selected · 2m 51s</text>
+<text x="300" y="486" font-size="10.5" fill="#5aa2ff" text-anchor="end">Clear</text>
+<rect x="22" y="497" width="13" height="13" rx="3.5" fill="#2f7cf6"/><path d="M25.2 503.8 l2.4 2.5 l4.4 -5.2" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="41" y="507.5" font-size="11" fill="#ededf0">Vertical 9:16</text>
+<rect x="126" y="497" width="13" height="13" rx="3.5" fill="#2f7cf6"/><path d="M129.2 503.8 l2.4 2.5 l4.4 -5.2" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="145" y="507.5" font-size="11" fill="#ededf0">Hide names</text>
+<rect x="20" y="524" width="252" height="30" rx="5.5" fill="#3b3b43" stroke="#4a4a52" stroke-width="1"/><text x="146.0" y="542.8" font-size="12" font-weight="600" fill="#ededf0" text-anchor="middle">Export 2 Clips</text>
+<path d="M281 532 h6 l2 2.5 h9 v11 h-17 z" fill="none" stroke="#9b9ba4" stroke-width="1.3" stroke-linejoin="round"/>
+<rect x="310" y="44" width="1" height="530" fill="#36363d"/>
+<rect x="311" y="44" width="489" height="260" fill="#0e0e10"/>
+<clipPath id="c0"><rect x="338" y="52" width="213" height="118" rx="3"/></clipPath><rect x="338" y="52" width="213" height="118" rx="3" fill="#2f4a73"/><rect x="392.5" y="52" width="104" height="118" fill="#000" opacity="0.16"/><g clip-path="url(#c0)"><ellipse cx="444.5" cy="176.0" rx="52.0" ry="48.0" fill="#8fb0e0" opacity="0.92"/><circle cx="444.5" cy="98.0" r="22.0" fill="#8fb0e0"/></g><rect x="344" y="150" width="34.4" height="14" rx="3" fill="#000" opacity="0.62"/><text x="350" y="160.2" font-size="9" fill="#fff" font-weight="500">Cora</text>
+<clipPath id="c1"><rect x="559" y="52" width="213" height="118" rx="3"/></clipPath><rect x="559" y="52" width="213" height="118" rx="3" fill="#73502f"/><rect x="613.5" y="52" width="104" height="118" fill="#000" opacity="0.16"/><g clip-path="url(#c1)"><ellipse cx="665.5" cy="176.0" rx="52.0" ry="48.0" fill="#e0b78f" opacity="0.92"/><circle cx="665.5" cy="98.0" r="22.0" fill="#e0b78f"/></g><rect x="565" y="150" width="28.799999999999997" height="14" rx="3" fill="#000" opacity="0.62"/><text x="571" y="160.2" font-size="9" fill="#fff" font-weight="500">Sam</text>
+<clipPath id="c2"><rect x="338" y="178" width="213" height="118" rx="3"/></clipPath><rect x="338" y="178" width="213" height="118" rx="3" fill="#2f6650"/><rect x="392.5" y="178" width="104" height="118" fill="#000" opacity="0.16"/><g clip-path="url(#c2)"><ellipse cx="444.5" cy="302.0" rx="52.0" ry="48.0" fill="#93d6b8" opacity="0.92"/><circle cx="444.5" cy="224.0" r="22.0" fill="#93d6b8"/></g><rect x="344" y="276" width="40.0" height="14" rx="3" fill="#000" opacity="0.62"/><text x="350" y="286.2" font-size="9" fill="#fff" font-weight="500">Priya</text>
+<clipPath id="c3"><rect x="559" y="178" width="213" height="118" rx="3"/></clipPath><rect x="559" y="178" width="213" height="118" rx="3" fill="#644670"/><rect x="613.5" y="178" width="104" height="118" fill="#000" opacity="0.16"/><g clip-path="url(#c3)"><ellipse cx="665.5" cy="302.0" rx="52.0" ry="48.0" fill="#cfa8dc" opacity="0.92"/><circle cx="665.5" cy="224.0" r="22.0" fill="#cfa8dc"/></g><rect x="565" y="276" width="28.799999999999997" height="14" rx="3" fill="#000" opacity="0.62"/><text x="571" y="286.2" font-size="9" fill="#fff" font-weight="500">Leo</text>
+<rect x="338" y="178" width="213" height="118" rx="3" fill="none" stroke="#35c26b" stroke-width="2.5" class="a"/>
+<rect x="338" y="52" width="213" height="118" rx="3" fill="none" stroke="#35c26b" stroke-width="2.5" class="b"/>
+<g class="crop"><rect x="411.3" y="178" width="66.4" height="118" rx="4" fill="#fff" opacity="0.10"/><rect x="411.3" y="178" width="66.4" height="118" rx="4" fill="none" stroke="#fff" stroke-width="2"/><rect x="475.70000000000005" y="186" width="31" height="15" rx="4" fill="#fff"/><text x="491.20000000000005" y="197" font-size="9.5" fill="#111" font-weight="700" text-anchor="middle">9:16</text></g>
+<rect x="311" y="304" width="489" height="36" fill="#1f1f23"/>
+<path d="M326 317 v10 M337 317 l-8 5 l8 5 z" stroke="#ededf0" stroke-width="1.6" fill="#ededf0" stroke-linejoin="round"/>
+<path d="M350 316.5 l9 5.5 l-9 5.5 z" fill="#ededf0"/>
+<path d="M383 317 v10 M372 317 l8 5 l-8 5 z" stroke="#ededf0" stroke-width="1.6" fill="#ededf0" stroke-linejoin="round"/>
+<text x="398" y="326" font-size="10.5" fill="#9b9ba4">3:21 / 15:00</text>
+<rect x="466" y="320" width="24" height="6" rx="1.5" fill="#55555e"/>
+<rect x="492" y="320" width="16" height="6" rx="1.5" fill="#55555e"/>
+<rect x="510" y="320" width="32" height="6" rx="1.5" fill="#55555e"/>
+<rect x="544" y="320" width="20" height="6" rx="1.5" fill="#55555e"/>
+<rect x="566" y="320" width="12" height="6" rx="1.5" fill="#55555e"/>
+<rect x="580" y="320" width="28" height="6" rx="1.5" fill="#55555e"/>
+<rect x="610" y="320" width="18" height="6" rx="1.5" fill="#55555e"/>
+<rect x="630" y="320" width="24" height="6" rx="1.5" fill="#55555e"/>
+<rect x="656" y="320" width="14" height="6" rx="1.5" fill="#55555e"/>
+<rect x="672" y="320" width="22" height="6" rx="1.5" fill="#55555e"/>
+<rect x="696" y="320" width="16" height="6" rx="1.5" fill="#55555e"/>
+<rect x="714" y="320" width="20" height="6" rx="1.5" fill="#55555e"/>
+<rect x="490" y="312" width="12" height="3" rx="1.5" fill="#f47a3a" opacity="0.55"/>
+<rect x="528" y="312" width="34" height="3" rx="1.5" fill="#f47a3a" opacity="1"/>
+<rect x="590" y="312" width="14" height="3" rx="1.5" fill="#f47a3a" opacity="0.55"/>
+<rect x="652" y="312" width="20" height="3" rx="1.5" fill="#f47a3a" opacity="0.55"/>
+<rect x="700" y="312" width="8" height="3" rx="1.5" fill="#f47a3a" opacity="0.55"/>
+<rect x="722" y="312" width="14" height="3" rx="1.5" fill="#f47a3a" opacity="0.55"/>
+<g class="head"><rect x="527.2" y="309" width="1.6" height="22" fill="#ededf0"/><circle cx="528" cy="309" r="3" fill="#ededf0"/></g>
+<text x="758" y="326" font-size="10.5" fill="#9b9ba4">1×</text>
+<rect x="311" y="340" width="489" height="1" fill="#36363d"/>
+<path fill="#f47a3a" d="M327 353.5 L328.54 357.46 L332.5 359 L328.54 360.54 L327 364.5 L325.46 360.54 L321.5 359 L325.46 357.46 Z"/>
+<text x="339" y="363.5" font-size="13" fill="#ededf0" font-weight="700">Priya working her mother&#x27;s shift</text>
+<text x="770" y="363" font-size="10.5" fill="#9b9ba4" text-anchor="end">3:21 – 4:57 · 1m 36s</text>
+<text x="322" y="381" font-size="10.5" fill="#9b9ba4">Opens on ‘I run my own design studio’ and lands on an old promise to her mother.</text>
+<rect x="311" y="392" width="489" height="1" fill="#36363d"/>
+<rect class="hl" x="318" y="401" width="456" height="20" rx="4" fill="#22406a"/>
+<text x="326" y="415" font-size="11.5" fill="#ea4c78" font-weight="700">Priya</text>
+<text x="404" y="415" font-size="9.5" fill="#6f6f78" text-anchor="end">3:21</text>
+<text x="414" y="415" font-size="11.5" fill="#ededf0">I run my own design studio.</text>
+<text x="404" y="437" font-size="9.5" fill="#6f6f78" text-anchor="end">3:23</text>
+<text x="414" y="437" font-size="11.5" fill="#ededf0">It&#x27;s just me and one contractor.</text>
+<text x="404" y="459" font-size="9.5" fill="#6f6f78" text-anchor="end">3:28</text>
+<text x="414" y="459" font-size="11.5" fill="#ededf0">If I take a lunch break, I feel guilty.</text>
+<text x="326" y="481" font-size="11.5" fill="#4a90f5" font-weight="700">Cora</text>
+<text x="404" y="481" font-size="9.5" fill="#6f6f78" text-anchor="end">3:36</text>
+<text x="414" y="481" font-size="11.5" fill="#ededf0">Where do you think that voice learned</text>
+<text x="404" y="503" font-size="9.5" fill="#6f6f78" text-anchor="end">3:38</text>
+<text x="414" y="503" font-size="11.5" fill="#ededf0">to talk like that?</text>
+<text x="326" y="525" font-size="11.5" fill="#ea4c78" font-weight="700">Priya</text>
+<text x="404" y="525" font-size="9.5" fill="#6f6f78" text-anchor="end">3:41</text>
+<text x="414" y="525" font-size="11.5" fill="#ededf0">My mother, probably.</text>
+<text x="404" y="547" font-size="9.5" fill="#6f6f78" text-anchor="end">3:43</text>
+<text x="414" y="547" font-size="11.5" fill="#ededf0">She worked two jobs when we first came.</text>
+</g>
+<rect x="10.5" y="14.5" width="789" height="559" rx="11.5" fill="none" stroke="#45454c" stroke-width="1"/>
+<text x="880" y="224" font-size="10.5" fill="#a8a8b2" font-weight="600" text-anchor="middle">9:16 export, names hidden</text>
+<g filter="url(#shadow)"><rect x="782" y="236" width="196" height="342" rx="19" fill="#0e0e10"/></g>
+<g clip-path="url(#phone)">
+<g class="a"><rect x="786" y="240" width="188" height="334" fill="#2f6650"/><rect x="786" y="240" width="188" height="334" fill="#000" opacity="0.16"/><ellipse cx="880" cy="590" rx="150" ry="140" fill="#93d6b8" opacity="0.92"/><circle cx="880" cy="372" r="62" fill="#93d6b8"/></g>
+<g class="b"><rect x="786" y="240" width="188" height="334" fill="#2f4a73"/><rect x="786" y="240" width="188" height="334" fill="#000" opacity="0.16"/><ellipse cx="880" cy="590" rx="150" ry="140" fill="#8fb0e0" opacity="0.92"/><circle cx="880" cy="372" r="62" fill="#8fb0e0"/></g>
+<rect x="798" y="560" width="164" height="3" rx="1.5" fill="#fff" opacity="0.28"/>
+<rect class="bar" x="798" y="560" width="164" height="3" rx="1.5" fill="#fff" style="transform-origin:798px 561px"/>
+</g>
+<rect x="782.5" y="236.5" width="195" height="341" rx="18.5" fill="none" stroke="#45454c" stroke-width="1"/>
+</svg>

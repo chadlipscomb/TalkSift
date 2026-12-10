@@ -280,9 +280,58 @@ def build(theme):
     return svg
 
 
+def build_flow(theme):
+    """What runs on the Mac and what goes to Claude."""
+    p = THEMES[theme]
+    lane = "#26262b" if theme == "dark" else "#f4f5f7"
+    o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 236" width="920" height="236" '
+         f'font-family=\'{FONT}\' role="img" aria-label="Transcribing, identifying speakers, '
+         f'reviewing, following the speaker and exporting run on the Mac. Only the transcript '
+         f'text goes to Claude, which returns line numbers and titles.">',
+         '<defs><marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" '
+         'markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9 z" fill="{sub}"/></marker>'
+         f'<marker id="hot" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" '
+         f'orient="auto"><path d="M1 1 L9 5 L1 9 z" fill="{ORANGE}"/></marker></defs>',
+         f'<rect x="8.5" y="8.5" width="903" height="112" rx="14" fill="{lane}" stroke="{{line}}"/>',
+         t(26, 31, "ON YOUR MAC", 10, fill="{sub}", weight=700, extra=' letter-spacing="1.2"')]
+    steps = [("Transcribe", "Parakeet TDT v3, Core ML"),
+             ("Identify speakers", "pyannote + VBx, Core ML"),
+             ("Review and pick", "ranked, by keyboard"),
+             ("Follow the speaker", "Vision, names painted out"),
+             ("Export", "AVFoundation, H.264")]
+    w, h, y, gap = 148, 48, 50, 33
+    xs = [24 + i * (w + gap) for i in range(5)]
+    for i, (title, sub) in enumerate(steps):
+        x = xs[i]
+        o.append(f'<rect x="{x + .5}" y="{y + .5}" width="{w}" height="{h}" rx="9" fill="{{win}}" stroke="{{border}}"/>')
+        o.append(t(x + w / 2, y + 21, title, 12.5, weight=700, anchor="middle"))
+        o.append(t(x + w / 2, y + 37, sub, 9.8, fill="{sub}", anchor="middle"))
+        if i < 4 and i != 1:
+            o.append(f'<path d="M{x + w + 5} {y + h / 2} H{xs[i + 1] - 5}" stroke="{{sub}}" '
+                     f'stroke-width="1.5" marker-end="url(#tip)"/>')
+    cx0, cx1 = xs[1], xs[2] + w
+    down, up = xs[1] + w / 2, xs[2] + w / 2
+    o.append(f'<rect x="{cx0 + .5}" y="166.5" width="{cx1 - cx0}" height="56" rx="9" fill="{{win}}" '
+             f'stroke="{ORANGE}" stroke-width="1.5"/>')
+    o.append(sparkle(cx0 + 22, 187))
+    o.append(t(cx0 + 34, 191.5, "Claude, under your own account", 12.5, weight=700))
+    o.append(t(cx0 + 16, 209, "finds the conversations, makes the shortlist, answers questions", 9.8, fill="{sub}"))
+    o.append(f'<path d="M{down} {y + h + 4} V161" stroke="{ORANGE}" stroke-width="1.5" marker-end="url(#hot)"/>')
+    o.append(f'<path d="M{up} 162 V{y + h + 6}" stroke="{ORANGE}" stroke-width="1.5" marker-end="url(#hot)"/>')
+    o.append(t(down - 9, 147, "transcript text only", 10.5, fill="{caption}", weight=600, anchor="end"))
+    o.append(t(up + 9, 147, "line numbers and titles", 10.5, fill="{caption}", weight=600))
+    o.append('</svg>')
+    svg = "\n".join(o)
+    for k, v in p.items():
+        svg = svg.replace("{" + k + "}", v)
+    assert "{" not in svg, "unfilled colour"
+    return svg
+
+
 if __name__ == "__main__":
     out = sys.argv[1]
     for theme in THEMES:
-        with open(f"{out}/hero-{theme}.svg", "w") as f:
-            f.write(build(theme) + "\n")
-        print("wrote", f"{out}/hero-{theme}.svg")
+        for name, draw in (("hero", build), ("flow", build_flow)):
+            with open(f"{out}/{name}-{theme}.svg", "w") as f:
+                f.write(draw(theme) + "\n")
+            print("wrote", f"{out}/{name}-{theme}.svg")

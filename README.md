@@ -268,8 +268,10 @@ without it, dependency resolution asks the Keychain for GitHub credentials it
 does not need and stalls on the prompt.
 
 `./build.sh --dmg` also makes the disk image. `./release.sh` builds, signs,
-notarizes and publishes the version in `VERSION` as a GitHub release; what it
-needs is listed at the top of the file. The icon is drawn by
+notarizes and publishes the version in `VERSION` as a GitHub release. It signs
+and notarizes through the Apple account Xcode is signed in to, so it needs no
+certificate or password on the Mac; what it does need is listed at the top of
+the file. The icon is drawn by
 `swift Tools/make-icon.swift App/AppIcon.png`.
 
 ```bash

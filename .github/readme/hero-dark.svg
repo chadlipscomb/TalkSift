@@ -33,7 +33,7 @@
 <circle cx="30" cy="29" r="5.5" fill="#ff5f57"/>
 <circle cx="48" cy="29" r="5.5" fill="#febc2e"/>
 <circle cx="66" cy="29" r="5.5" fill="#28c840"/>
-<text x="405" y="33" font-size="11.5" fill="#9b9ba4" font-weight="600" text-anchor="middle">weekly-circle.mp4</text>
+<text x="405" y="33" font-size="11.5" fill="#9b9ba4" font-weight="600" text-anchor="middle">founders-roundtable.mp4</text>
 <rect x="10" y="44" width="300" height="530" fill="#232327"/>
 <rect x="20" y="54" width="280" height="28" rx="7" fill="#34343b"/>
 <path fill="#f47a3a" d="M35 62.5 L36.54 66.46 L40.5 68 L36.54 69.54 L35 73.5 L33.46 69.54 L29.5 68 L33.46 66.46 Z"/>
@@ -51,29 +51,29 @@
 <rect x="16" y="150" width="288" height="74" rx="6" fill="#383840"/>
 <rect x="26" y="159" width="13" height="13" rx="3.5" fill="#2f7cf6"/><path d="M29.2 165.8 l2.4 2.5 l4.4 -5.2" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="48" y="170" font-size="12" fill="#f47a3a" font-weight="700">#1</text>
-<text x="69" y="170" font-size="12" fill="#ededf0" font-weight="700">Priya working her mother&#x27;s shift</text>
-<text x="48" y="186" font-size="10.5" fill="#9b9ba4">Opens on ‘I run my own design studio’ and</text>
-<text x="48" y="200" font-size="10.5" fill="#9b9ba4">lands on an old promise to her mother.</text>
-<text x="48" y="215" font-size="9.5" fill="#9b9ba4">3:21 · 1m 36s<tspan dx="7" font-size="7" dy="-0.8" fill="#ea4c78">●</tspan><tspan dx="3" dy="0.8">Priya</tspan><tspan dx="7" font-size="7" dy="-0.8" fill="#4a90f5">●</tspan><tspan dx="3" dy="0.8">Cora</tspan></text>
+<text x="69" y="170" font-size="12" fill="#ededf0" font-weight="700">Priya doubled her prices</text>
+<text x="48" y="186" font-size="10.5" fill="#9b9ba4">Opens on ‘I was charging forty an hour’ and</text>
+<text x="48" y="200" font-size="10.5" fill="#9b9ba4">lands on the client who said yes.</text>
+<text x="48" y="215" font-size="9.5" fill="#9b9ba4">3:21 · 1m 36s<tspan dx="7" font-size="7" dy="-0.8" fill="#ea4c78">●</tspan><tspan dx="3" dy="0.8">Priya</tspan><tspan dx="7" font-size="7" dy="-0.8" fill="#4a90f5">●</tspan><tspan dx="3" dy="0.8">Maya</tspan></text>
 <rect x="26" y="237" width="13" height="13" rx="3.5" fill="#2f7cf6"/><path d="M29.2 243.8 l2.4 2.5 l4.4 -5.2" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="48" y="248" font-size="12" fill="#f47a3a" font-weight="700">#2</text>
-<text x="69" y="248" font-size="12" fill="#ededf0" font-weight="700">Proof instead of presence</text>
-<text x="48" y="264" font-size="10.5" fill="#9b9ba4">A confession that ends on a clear reframe</text>
+<text x="69" y="248" font-size="12" fill="#ededf0" font-weight="700">Ship the ugly version</text>
+<text x="48" y="264" font-size="10.5" fill="#9b9ba4">A launch story that ends on a clear rule</text>
 <text x="48" y="278" font-size="10.5" fill="#9b9ba4">and a real laugh.</text>
-<text x="48" y="293" font-size="9.5" fill="#9b9ba4">5:24 · 1m 15s<tspan dx="7" font-size="7" dy="-0.8" fill="#35b062">●</tspan><tspan dx="3" dy="0.8">Leo</tspan><tspan dx="7" font-size="7" dy="-0.8" fill="#4a90f5">●</tspan><tspan dx="3" dy="0.8">Cora</tspan></text>
+<text x="48" y="293" font-size="9.5" fill="#9b9ba4">5:24 · 1m 15s<tspan dx="7" font-size="7" dy="-0.8" fill="#35b062">●</tspan><tspan dx="3" dy="0.8">Leo</tspan><tspan dx="7" font-size="7" dy="-0.8" fill="#4a90f5">●</tspan><tspan dx="3" dy="0.8">Maya</tspan></text>
 <rect x="48" y="305" width="252" height="1" fill="#36363d"/>
 <rect x="26.5" y="315.5" width="12" height="12" rx="3.5" fill="none" stroke="#55555e" stroke-width="1"/>
 <text x="48" y="326" font-size="12" fill="#f47a3a" font-weight="700">#3</text>
 <text x="69" y="326" font-size="12" fill="#ededf0" font-weight="700">A week became an evening</text>
-<text x="48" y="342" font-size="10.5" fill="#9b9ba4">A relapse story that resolves with recovery</text>
-<text x="48" y="356" font-size="10.5" fill="#9b9ba4">in one evening instead of a week.</text>
-<text x="48" y="371" font-size="9.5" fill="#9b9ba4">0:24 · 57s<tspan dx="7" font-size="7" dy="-0.8" fill="#f08a3c">●</tspan><tspan dx="3" dy="0.8">Sam</tspan><tspan dx="7" font-size="7" dy="-0.8" fill="#4a90f5">●</tspan><tspan dx="3" dy="0.8">Cora</tspan></text>
+<text x="48" y="342" font-size="10.5" fill="#9b9ba4">How one checklist cut the monthly release</text>
+<text x="48" y="356" font-size="10.5" fill="#9b9ba4">from a week to an evening.</text>
+<text x="48" y="371" font-size="9.5" fill="#9b9ba4">0:24 · 57s<tspan dx="7" font-size="7" dy="-0.8" fill="#f08a3c">●</tspan><tspan dx="3" dy="0.8">Sam</tspan><tspan dx="7" font-size="7" dy="-0.8" fill="#4a90f5">●</tspan><tspan dx="3" dy="0.8">Maya</tspan></text>
 <rect x="48" y="383" width="252" height="1" fill="#36363d"/>
 <rect x="26.5" y="393.5" width="12" height="12" rx="3.5" fill="none" stroke="#55555e" stroke-width="1"/>
 <text x="48" y="404" font-size="12" fill="#f47a3a" font-weight="700">#4</text>
-<text x="69" y="404" font-size="12" fill="#ededf0" font-weight="700">Leo&#x27;s dad never said how he felt</text>
-<text x="48" y="420" font-size="10.5" fill="#9b9ba4">Leo sees he does the same with his own</text>
-<text x="48" y="434" font-size="10.5" fill="#9b9ba4">son, and ends on a usable idea.</text>
+<text x="69" y="404" font-size="12" fill="#ededf0" font-weight="700">Leo&#x27;s first hire was a mistake</text>
+<text x="48" y="420" font-size="10.5" fill="#9b9ba4">Leo says what he would ask in the interview</text>
+<text x="48" y="434" font-size="10.5" fill="#9b9ba4">now, and ends on a usable idea.</text>
 <text x="48" y="449" font-size="9.5" fill="#9b9ba4">9:48 · 1m 6s<tspan dx="7" font-size="7" dy="-0.8" fill="#35b062">●</tspan><tspan dx="3" dy="0.8">Leo</tspan><tspan dx="7" font-size="7" dy="-0.8" fill="#f08a3c">●</tspan><tspan dx="3" dy="0.8">Sam</tspan></text>
 <rect x="10" y="466" width="300" height="108" fill="#2b2b30"/>
 <rect x="10" y="466" width="300" height="1" fill="#36363d"/>
@@ -87,7 +87,7 @@
 <path d="M281 532 h6 l2 2.5 h9 v11 h-17 z" fill="none" stroke="#9b9ba4" stroke-width="1.3" stroke-linejoin="round"/>
 <rect x="310" y="44" width="1" height="530" fill="#36363d"/>
 <rect x="311" y="44" width="489" height="260" fill="#0e0e10"/>
-<clipPath id="c0"><rect x="338" y="52" width="213" height="118" rx="3"/></clipPath><rect x="338" y="52" width="213" height="118" rx="3" fill="#2f4a73"/><rect x="392.5" y="52" width="104" height="118" fill="#000" opacity="0.16"/><g clip-path="url(#c0)"><ellipse cx="444.5" cy="176.0" rx="52.0" ry="48.0" fill="#8fb0e0" opacity="0.92"/><circle cx="444.5" cy="98.0" r="22.0" fill="#8fb0e0"/></g><rect x="344" y="150" width="34.4" height="14" rx="3" fill="#000" opacity="0.62"/><text x="350" y="160.2" font-size="9" fill="#fff" font-weight="500">Cora</text>
+<clipPath id="c0"><rect x="338" y="52" width="213" height="118" rx="3"/></clipPath><rect x="338" y="52" width="213" height="118" rx="3" fill="#2f4a73"/><rect x="392.5" y="52" width="104" height="118" fill="#000" opacity="0.16"/><g clip-path="url(#c0)"><ellipse cx="444.5" cy="176.0" rx="52.0" ry="48.0" fill="#8fb0e0" opacity="0.92"/><circle cx="444.5" cy="98.0" r="22.0" fill="#8fb0e0"/></g><rect x="344" y="150" width="34.4" height="14" rx="3" fill="#000" opacity="0.62"/><text x="350" y="160.2" font-size="9" fill="#fff" font-weight="500">Maya</text>
 <clipPath id="c1"><rect x="559" y="52" width="213" height="118" rx="3"/></clipPath><rect x="559" y="52" width="213" height="118" rx="3" fill="#73502f"/><rect x="613.5" y="52" width="104" height="118" fill="#000" opacity="0.16"/><g clip-path="url(#c1)"><ellipse cx="665.5" cy="176.0" rx="52.0" ry="48.0" fill="#e0b78f" opacity="0.92"/><circle cx="665.5" cy="98.0" r="22.0" fill="#e0b78f"/></g><rect x="565" y="150" width="28.799999999999997" height="14" rx="3" fill="#000" opacity="0.62"/><text x="571" y="160.2" font-size="9" fill="#fff" font-weight="500">Sam</text>
 <clipPath id="c2"><rect x="338" y="178" width="213" height="118" rx="3"/></clipPath><rect x="338" y="178" width="213" height="118" rx="3" fill="#2f6650"/><rect x="392.5" y="178" width="104" height="118" fill="#000" opacity="0.16"/><g clip-path="url(#c2)"><ellipse cx="444.5" cy="302.0" rx="52.0" ry="48.0" fill="#93d6b8" opacity="0.92"/><circle cx="444.5" cy="224.0" r="22.0" fill="#93d6b8"/></g><rect x="344" y="276" width="40.0" height="14" rx="3" fill="#000" opacity="0.62"/><text x="350" y="286.2" font-size="9" fill="#fff" font-weight="500">Priya</text>
 <clipPath id="c3"><rect x="559" y="178" width="213" height="118" rx="3"/></clipPath><rect x="559" y="178" width="213" height="118" rx="3" fill="#644670"/><rect x="613.5" y="178" width="104" height="118" fill="#000" opacity="0.16"/><g clip-path="url(#c3)"><ellipse cx="665.5" cy="302.0" rx="52.0" ry="48.0" fill="#cfa8dc" opacity="0.92"/><circle cx="665.5" cy="224.0" r="22.0" fill="#cfa8dc"/></g><rect x="565" y="276" width="28.799999999999997" height="14" rx="3" fill="#000" opacity="0.62"/><text x="571" y="286.2" font-size="9" fill="#fff" font-weight="500">Leo</text>
@@ -121,28 +121,28 @@
 <text x="758" y="326" font-size="10.5" fill="#9b9ba4">1×</text>
 <rect x="311" y="340" width="489" height="1" fill="#36363d"/>
 <path fill="#f47a3a" d="M327 353.5 L328.54 357.46 L332.5 359 L328.54 360.54 L327 364.5 L325.46 360.54 L321.5 359 L325.46 357.46 Z"/>
-<text x="339" y="363.5" font-size="13" fill="#ededf0" font-weight="700">Priya working her mother&#x27;s shift</text>
+<text x="339" y="363.5" font-size="13" fill="#ededf0" font-weight="700">Priya doubled her prices</text>
 <text x="770" y="363" font-size="10.5" fill="#9b9ba4" text-anchor="end">3:21 – 4:57 · 1m 36s</text>
-<text x="322" y="381" font-size="10.5" fill="#9b9ba4">Opens on ‘I run my own design studio’ and lands on an old promise to her mother.</text>
+<text x="322" y="381" font-size="10.5" fill="#9b9ba4">Opens on ‘I was charging forty an hour’ and lands on the client who said yes.</text>
 <rect x="311" y="392" width="489" height="1" fill="#36363d"/>
 <rect class="hl" x="318" y="401" width="456" height="20" rx="4" fill="#22406a"/>
 <text x="326" y="415" font-size="11.5" fill="#ea4c78" font-weight="700">Priya</text>
 <text x="404" y="415" font-size="9.5" fill="#6f6f78" text-anchor="end">3:21</text>
-<text x="414" y="415" font-size="11.5" fill="#ededf0">I run my own design studio.</text>
+<text x="414" y="415" font-size="11.5" fill="#ededf0">I was charging forty dollars an hour.</text>
 <text x="404" y="437" font-size="9.5" fill="#6f6f78" text-anchor="end">3:23</text>
-<text x="414" y="437" font-size="11.5" fill="#ededf0">It&#x27;s just me and one contractor.</text>
+<text x="414" y="437" font-size="11.5" fill="#ededf0">And I was booked solid, every single week.</text>
 <text x="404" y="459" font-size="9.5" fill="#6f6f78" text-anchor="end">3:28</text>
-<text x="414" y="459" font-size="11.5" fill="#ededf0">If I take a lunch break, I feel guilty.</text>
-<text x="326" y="481" font-size="11.5" fill="#4a90f5" font-weight="700">Cora</text>
+<text x="414" y="459" font-size="11.5" fill="#ededf0">I thought being busy meant it was working.</text>
+<text x="326" y="481" font-size="11.5" fill="#4a90f5" font-weight="700">Maya</text>
 <text x="404" y="481" font-size="9.5" fill="#6f6f78" text-anchor="end">3:36</text>
-<text x="414" y="481" font-size="11.5" fill="#ededf0">Where do you think that voice learned</text>
+<text x="414" y="481" font-size="11.5" fill="#ededf0">So what happened when you</text>
 <text x="404" y="503" font-size="9.5" fill="#6f6f78" text-anchor="end">3:38</text>
-<text x="414" y="503" font-size="11.5" fill="#ededf0">to talk like that?</text>
+<text x="414" y="503" font-size="11.5" fill="#ededf0">finally doubled it?</text>
 <text x="326" y="525" font-size="11.5" fill="#ea4c78" font-weight="700">Priya</text>
 <text x="404" y="525" font-size="9.5" fill="#6f6f78" text-anchor="end">3:41</text>
-<text x="414" y="525" font-size="11.5" fill="#ededf0">My mother, probably.</text>
+<text x="414" y="525" font-size="11.5" fill="#ededf0">Nobody left. Not one client.</text>
 <text x="404" y="547" font-size="9.5" fill="#6f6f78" text-anchor="end">3:43</text>
-<text x="414" y="547" font-size="11.5" fill="#ededf0">She worked two jobs when we first came.</text>
+<text x="414" y="547" font-size="11.5" fill="#ededf0">One of them asked what took me so long.</text>
 </g>
 <rect x="10.5" y="14.5" width="789" height="559" rx="11.5" fill="none" stroke="#45454c" stroke-width="1"/>
 <text x="880" y="224" font-size="10.5" fill="#a8a8b2" font-weight="600" text-anchor="middle">9:16 export, names hidden</text>

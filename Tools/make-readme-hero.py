@@ -23,8 +23,8 @@ THEMES = {
 ORANGE = "#f47a3a"
 BLUE = "#2f7cf6"
 GREEN = "#35c26b"
-SPEAKER = {"Cora": "#4a90f5", "Sam": "#f08a3c", "Priya": "#ea4c78", "Leo": "#35b062"}
-TILE = {"Cora": ("#2f4a73", "#8fb0e0"), "Sam": ("#73502f", "#e0b78f"),
+SPEAKER = {"Maya": "#4a90f5", "Sam": "#f08a3c", "Priya": "#ea4c78", "Leo": "#35b062"}
+TILE = {"Maya": ("#2f4a73", "#8fb0e0"), "Sam": ("#73502f", "#e0b78f"),
         "Priya": ("#2f6650", "#93d6b8"), "Leo": ("#644670", "#cfa8dc")}
 
 
@@ -123,7 +123,7 @@ def build(theme):
     o.append('<rect x="10" y="14" width="790" height="30" fill="{bar}"/>')
     for i, c in enumerate(("#ff5f57", "#febc2e", "#28c840")):
         o.append(f'<circle cx="{30 + i * 18}" cy="29" r="5.5" fill="{c}"/>')
-    o.append(t(405, 33, "weekly-circle.mp4", 11.5, fill="{sub}", weight=600, anchor="middle"))
+    o.append(t(405, 33, "founders-roundtable.mp4", 11.5, fill="{sub}", weight=600, anchor="middle"))
 
     # left pane
     o.append('<rect x="10" y="44" width="300" height="530" fill="{left}"/>')
@@ -141,21 +141,21 @@ def build(theme):
     o.append(t(300, 139, "Tick All", 10, fill="{link}", anchor="end"))
 
     rows = [
-        ("Priya working her mother's shift",
-         "Opens on ‘I run my own design studio’ and",
-         "lands on an old promise to her mother.",
-         "3:21 · 1m 36s", ("Priya", "Cora"), True),
-        ("Proof instead of presence",
-         "A confession that ends on a clear reframe",
+        ("Priya doubled her prices",
+         "Opens on ‘I was charging forty an hour’ and",
+         "lands on the client who said yes.",
+         "3:21 · 1m 36s", ("Priya", "Maya"), True),
+        ("Ship the ugly version",
+         "A launch story that ends on a clear rule",
          "and a real laugh.",
-         "5:24 · 1m 15s", ("Leo", "Cora"), True),
+         "5:24 · 1m 15s", ("Leo", "Maya"), True),
         ("A week became an evening",
-         "A relapse story that resolves with recovery",
-         "in one evening instead of a week.",
-         "0:24 · 57s", ("Sam", "Cora"), False),
-        ("Leo's dad never said how he felt",
-         "Leo sees he does the same with his own",
-         "son, and ends on a usable idea.",
+         "How one checklist cut the monthly release",
+         "from a week to an evening.",
+         "0:24 · 57s", ("Sam", "Maya"), False),
+        ("Leo's first hire was a mistake",
+         "Leo says what he would ask in the interview",
+         "now, and ends on a usable idea.",
          "9:48 · 1m 6s", ("Leo", "Sam"), False),
     ]
     y = 150
@@ -190,10 +190,10 @@ def build(theme):
     # video
     o.append('<rect x="311" y="44" width="489" height="260" fill="#0e0e10"/>')
     tx, ty, tw, th, gap = 338, 52, 213, 118, 8
-    names = ["Cora", "Sam", "Priya", "Leo"]
+    names = ["Maya", "Sam", "Priya", "Leo"]
     for i, name in enumerate(names):
         o.append(tile(tx + (i % 2) * (tw + gap), ty + (i // 2) * (th + gap), tw, th, name, i))
-    # who is speaking: Priya (bottom left), then Cora (top left)
+    # who is speaking: Priya (bottom left), then Maya (top left)
     for ry, cls in ((ty + th + gap, "a"), (ty, "b")):
         o.append(f'<rect x="{tx}" y="{ry}" width="{tw}" height="{th}" rx="3" fill="none" '
                  f'stroke="{GREEN}" stroke-width="2.5" class="{cls}"/>')
@@ -229,20 +229,20 @@ def build(theme):
 
     # clip header
     o.append(sparkle(327, 359))
-    o.append(t(339, 363.5, "Priya working her mother's shift", 13, weight=700))
+    o.append(t(339, 363.5, "Priya doubled her prices", 13, weight=700))
     o.append(t(770, 363, "3:21 – 4:57 · 1m 36s", 10.5, fill="{sub}", anchor="end"))
-    o.append(t(322, 381, "Opens on ‘I run my own design studio’ and lands on an old promise to her mother.", 10.5, fill="{sub}"))
+    o.append(t(322, 381, "Opens on ‘I was charging forty an hour’ and lands on the client who said yes.", 10.5, fill="{sub}"))
     o.append('<rect x="311" y="392" width="489" height="1" fill="{line}"/>')
 
     # transcript
     lines = [
-        ("Priya", "3:21", "I run my own design studio."),
-        ("", "3:23", "It's just me and one contractor."),
-        ("", "3:28", "If I take a lunch break, I feel guilty."),
-        ("Cora", "3:36", "Where do you think that voice learned"),
-        ("", "3:38", "to talk like that?"),
-        ("Priya", "3:41", "My mother, probably."),
-        ("", "3:43", "She worked two jobs when we first came."),
+        ("Priya", "3:21", "I was charging forty dollars an hour."),
+        ("", "3:23", "And I was booked solid, every single week."),
+        ("", "3:28", "I thought being busy meant it was working."),
+        ("Maya", "3:36", "So what happened when you"),
+        ("", "3:38", "finally doubled it?"),
+        ("Priya", "3:41", "Nobody left. Not one client."),
+        ("", "3:43", "One of them asked what took me so long."),
     ]
     o.append('<rect class="hl" x="318" y="401" width="456" height="20" rx="4" fill="{hl}"/>')
     y = 415
@@ -259,7 +259,7 @@ def build(theme):
     o.append(t(880, 224, "9:16 export, names hidden", 10.5, fill="{caption}", weight=600, anchor="middle"))
     o.append('<g filter="url(#shadow)"><rect x="782" y="236" width="196" height="342" rx="19" fill="#0e0e10"/></g>')
     o.append('<g clip-path="url(#phone)">')
-    for name, cls in (("Priya", "a"), ("Cora", "b")):
+    for name, cls in (("Priya", "a"), ("Maya", "b")):
         bg, fg = TILE[name]
         o.append(f'<g class="{cls}">'
                  f'<rect x="786" y="240" width="188" height="334" fill="{bg}"/>'

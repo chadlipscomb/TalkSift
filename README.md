@@ -4,11 +4,13 @@
 
 # TalkSift
 
-### Turn an hour of call into the clips worth posting.
+### Turn recorded video calls and meetings into the clips worth posting.
 
-Drop in a call or stream recording. TalkSift transcribes it on your Mac,
-splits it into conversations, ranks the stretches that work on their own,
-and exports them wide or as 9:16 video that follows whoever is talking.
+TalkSift is a Mac app for recordings of video calls and meetings. Drop in a
+Zoom, Google Meet or Microsoft Teams recording: TalkSift transcribes it on
+your Mac, splits it into conversations, ranks the stretches that work on their
+own, and exports them wide or as 9:16 vertical video that follows whoever is
+talking.
 
 <a href="https://github.com/chadlipscomb/TalkSift/releases/latest"><img src="https://img.shields.io/badge/Download_for_Mac-f4573a?style=for-the-badge&logo=apple&logoColor=white" alt="Download for Mac" height="36"></a>
 
@@ -17,21 +19,21 @@ and exports them wide or as 9:16 video that follows whoever is talking.
 <img src="https://img.shields.io/badge/Apple_silicon-native-1f1f23" alt="Native on Apple silicon">
 <img src="https://img.shields.io/badge/Swift-6.1-f05138?logo=swift&logoColor=white" alt="Swift 6.1">
 
-[What it does](#what-it-does) · [Privacy](#your-recording-stays-on-your-mac) · [Install](#install) · [How it works](#how-it-works) · [Guide](GUIDE.md)
+[What it is for](#made-for-video-calls-and-meetings) · [What it does](#what-it-does) · [Privacy](#your-recording-stays-on-your-mac) · [Install](#install) · [How it works](#how-it-works) · [Questions](#common-questions) · [Guide](GUIDE.md)
 
 <br>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/readme/hero-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset=".github/readme/hero-light.svg">
-  <img src=".github/readme/hero-dark.svg" width="920" alt="The TalkSift window: a ranked shortlist of clips beside a four-person call, with a vertical clip that follows the person speaking.">
+  <img src=".github/readme/hero-dark.svg" width="920" alt="TalkSift, a Mac app that turns Zoom, Google Meet and Microsoft Teams recordings into short clips: a ranked shortlist beside a four-person video call, with a vertical clip that follows the person speaking.">
 </picture>
 
 <br>
 
 <table>
 <tr>
-<td align="center" width="25%"><h3>about 2 min</h3><sub>to analyze an hour of recording</sub></td>
+<td align="center" width="25%"><h3>about 2 min</h3><sub>to analyze an hour-long meeting</sub></td>
 <td align="center" width="25%"><h3>0 bytes</h3><sub>of audio or video uploaded to analyze it</sub></td>
 <td align="center" width="25%"><h3>1 key</h3><sub>to keep or reject a clip</sub></td>
 <td align="center" width="25%"><h3>9:16</h3><sub>that cuts to whoever is talking</sub></td>
@@ -39,6 +41,20 @@ and exports them wide or as 9:16 video that follows whoever is talking.
 </table>
 
 </div>
+
+## Made for video calls and meetings
+
+TalkSift is for recordings where people talk to each other on camera: team
+meetings, client calls, interviews, panels, webinars and podcasts recorded
+over a call. It is not a general video editor. It does one job: find the parts
+of a long conversation worth keeping and cut them out cleanly.
+
+- **Zoom, Google Meet and Microsoft Teams recordings**, and anything else
+  saved as a video or audio file.
+- **Gallery view and speaker view.** In a grid of people the vertical clip
+  stays on whoever is talking.
+- **Several speakers.** Each voice is told apart and each clip lists who is
+  in it.
 
 ## What it does
 
@@ -90,7 +106,8 @@ it, and <kbd>[</kbd> <kbd>]</kbd> move the start or end one sentence at a time.
 
 TalkSift matches each voice to the face whose mouth is moving, holds on that
 face for the speaker's turn, and cuts when the speaker changes. The result is
-1080×1920, from one tick box.
+1080×1920 vertical video, the size Reels, Shorts and TikTok use, from one
+tick box.
 
 </td>
 <td valign="top">
@@ -265,6 +282,37 @@ are drawn by `python3 Tools/make-readme-hero.py .github/readme`.
 - `Tests/ClipKitTests` — unit tests for the logic that does not need a model.
 
 Projects are cached in `~/Library/Application Support/TalkSift/Projects`.
+
+## Common questions
+
+### Does TalkSift work with Zoom, Google Meet and Microsoft Teams recordings?
+
+Yes. It opens any video or audio file, so a recording saved by Zoom, Meet,
+Teams or a screen recorder works the same way. Name hiding is built for the
+label style those three apps share.
+
+### How do I get short clips out of a long meeting recording?
+
+Open the recording and TalkSift analyzes it, in about two minutes for an
+hour. Go through the shortlist, keeping or rejecting each clip with one key,
+then export the ones you kept. Each becomes its own `.mp4`.
+
+### Is my meeting recording uploaded anywhere?
+
+No. Transcription, speaker identification, face tracking and export run on
+the Mac. Only the transcript text is sent to Claude, under your own account.
+
+### Can it make vertical video from a call recording?
+
+Yes. Tick **Vertical 9:16** and each clip is exported at 1080×1920, cut to
+whoever is speaking. A tile in a 720p gallery recording is small, so those
+clips are soft; speaker-view and 1080p recordings look better.
+
+### Is TalkSift free?
+
+The app is a free download. What Claude reads is billed by Anthropic to your
+own account. With nothing connected, TalkSift still transcribes the recording
+and splits it on long pauses.
 
 ## More
 

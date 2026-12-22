@@ -2,14 +2,15 @@ import Foundation
 import Security
 
 /// How the app reaches Claude, in order of preference: an API key in the
-/// environment, a key saved in the app's own Keychain item, a Claude sign-in
-/// made with Anthropic's `ant` tool, then a secrets manager's wrapper command.
+/// environment, a key saved in the app's own Keychain item, then a secrets
+/// manager's wrapper command.
+///
+/// It is always an API key. A Claude subscription sign-in is not one of the
+/// ways: Anthropic does not allow other developers' apps to run their
+/// requests through a person's Claude plan.
 public enum ClaudeAccess: Sendable, Equatable {
     case environment(String)
     case keychain(String)
-    /// Signed in with a Claude Console account. Each request asks `ant` for a
-    /// fresh short-lived token.
-    case signIn(tool: URL)
     /// The key stays inside a secrets manager: the request runs in a helper
     /// process that the manager's wrapper command launches with
     /// `ANTHROPIC_API_KEY` in its environment. The command is the tool and
@@ -24,9 +25,6 @@ public enum ClaudeAccess: Sendable, Equatable {
         if let key = KeychainStore.read(), !key.isEmpty {
             return .keychain(key)
         }
-        if let tool = ClaudeSignIn.tool(), ClaudeSignIn.isSignedIn(tool: tool) {
-            return .signIn(tool: tool)
-        }
         // Only when one has been set:
         // defaults write <bundle id> keyWrapper "/path/to/secrets-tool run --"
         if let command = wrapperCommand() { return .wrapper(command: command) }
@@ -37,10 +35,9 @@ public enum ClaudeAccess: Sendable, Equatable {
         switch self {
         case .environment: return "Using ANTHROPIC_API_KEY from the environment."
         case .keychain: return "Using the API key saved here."
-        case .signIn: return "Using your Claude sign-in."
         case .wrapper(let command):
             return "Using a key from “\(URL(fileURLWithPath: command[0]).lastPathComponent)”."
-        case .none: return "Not connected. Conversations are split on pauses, and questions are off, until Claude is connected."
+        case .none: return "Not connected. Conversations are split on pauses, and questions are off, until an API key is added."
         }
     }
 
@@ -55,7 +52,11 @@ public enum ClaudeAccess: Sendable, Equatable {
 
 /// The app's own Keychain item, for people who paste a key into Settings.
 public enum KeychainStore {
-    static let service = "TalkSift"
+    /// A test copy of the app (a bundle identifier ending in ".test") keeps
+    /// its key apart, so trying things out never touches the real one.
+    static var service: String {
+        (Bundle.main.bundleIdentifier ?? "").hasSuffix(".test") ? "TalkSift (test)" : "TalkSift"
+    }
     static let account = "anthropic-api-key"
 
     public static func read() -> String? {
@@ -97,9 +98,17 @@ public enum Assistant {
 
         public var errorDescription: String? {
             switch self {
-            case .noKey: return "No Anthropic API key is set up."
+            case .noKey: return Self.noKeyMessage
             case .failed(let why): return why
             }
+        }
+
+        static let noKeyMessage = "Claude is not connected. Add an API key in Settings."
+
+        /// Whether a reason saved with a recording says there was no key at
+        /// the time, in this version's words or an earlier one's.
+        public static func saysNoKey(_ reason: String?) -> Bool {
+            reason == noKeyMessage || reason == "No Anthropic API key is set up."
         }
     }
 
@@ -130,9 +139,6 @@ public enum Assistant {
         switch ClaudeAccess.resolve() {
         case .environment(let key), .keychain(let key):
             return try await HelperMode.perform(input, client: ClaudeClient(apiKey: key))
-        case .signIn(let tool):
-            let token = try await Task.detached { try ClaudeSignIn.accessToken(tool: tool) }.value
-            return try await HelperMode.perform(input, client: ClaudeClient(accessToken: token))
         case .wrapper(let command):
             return try await HelperMode.launch(input, wrapper: command)
         case .none:

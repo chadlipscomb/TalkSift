@@ -409,6 +409,7 @@ private struct SpeakerDots: View {
 
 private struct PauseSplitNotice: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.openSettings) private var openSettings
     var reason: String?
 
     var body: some View {
@@ -418,7 +419,7 @@ private struct PauseSplitNotice: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text("Split on pauses, not topics")
                     .font(.callout.weight(.semibold))
-                Text(reason ?? "Claude was not available.")
+                Text(explanation)
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(3)
@@ -426,13 +427,26 @@ private struct PauseSplitNotice: View {
             Spacer(minLength: 4)
             if model.isRefinding {
                 ProgressView().controlSize(.small)
-            } else {
+            } else if model.isClaudeConnected {
                 Button("Retry") { model.refindConversations() }
+                    .controlSize(.small)
+            } else {
+                Button("Add an API Key…") {
+                    model.settingsTab = SettingsView.claudeTab
+                    openSettings()
+                }
                     .controlSize(.small)
             }
         }
         .padding(10)
         .background(Color.orange.opacity(0.08))
+    }
+
+    private var explanation: String {
+        guard model.isClaudeConnected else { return "Claude is not connected." }
+        // Analyzed before a key was added: the saved reason is out of date.
+        if Assistant.AssistantError.saysNoKey(reason) { return "Claude was not connected then. It is now: Retry finds them by topic." }
+        return reason ?? "Claude was not available."
     }
 }
 

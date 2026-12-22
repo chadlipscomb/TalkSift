@@ -129,27 +129,30 @@ Fixing what the analysis got wrong:
 
 ## Connecting Claude
 
-TalkSift does not come with access to Claude: each person connects their own,
-in **Settings ▸ Claude**. It uses the first of these it finds:
+TalkSift does not come with access to Claude: each person connects their own
+Anthropic API key. It uses the first of these it finds:
 
 1. `ANTHROPIC_API_KEY` in the environment.
-2. An **API key** pasted into Settings, kept in the Keychain. Keys are made at
+2. An **API key** pasted into **Settings ▸ Claude**. Saving tries the key
+   first, so a mistyped one is caught there, then keeps it in the Keychain.
+   If a recording is open and was split on pauses for want of a key, its
+   conversations are found again and the shortlist is made, with no need to
+   press anything. Keys are made at
    [platform.claude.com/settings/keys](https://platform.claude.com/settings/keys).
-3. A **Claude sign-in**. This goes through Anthropic's command-line tool,
-   `ant` (`brew install anthropics/tap/ant`). **Sign In…** opens the browser;
-   the tool keeps the sign-in, and TalkSift asks it for a short-lived token
-   for each request and stores nothing itself. The account is a Claude
-   Console account, which has its own billing and is separate from a
-   claude.ai chat plan; Max, Ultra and Team plans include API credits that
-   can be claimed in claude.ai's billing settings.
-4. A **wrapper command** from a secrets manager, if one is set. The key then
+3. A **wrapper command** from a secrets manager, if one is set. The key then
    never enters the app: each request runs in a helper process that the
    wrapper launches with `ANTHROPIC_API_KEY` in its environment. Give the
    tool and its arguments, up to where the program to run would go:
    `defaults write com.chadlipscomb.TalkSift keyWrapper "/path/to/secrets-tool run --"`
 
+A key belongs to a Claude Console account, which has its own billing and is
+separate from a claude.ai chat plan. A chat plan cannot be signed in to from
+TalkSift: Anthropic lets other apps connect with an API key only. Max, Ultra
+and Team plans include API credits that can be claimed in claude.ai's billing
+settings.
+
 With nothing connected, or if a request fails, conversations are split on long
-pauses instead, and a notice with a Retry button says why.
+pauses instead, and a notice says why, with a button to add a key or to retry.
 
 Conversation finding enables the API's server-side refusal fallback, so a
 transcript a safety classifier declines is retried on another model instead of

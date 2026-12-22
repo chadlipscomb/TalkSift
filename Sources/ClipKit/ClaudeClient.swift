@@ -51,20 +51,24 @@ public struct ClaudeClient: Sendable {
     /// declines it, instead of failing the whole analysis.
     static let fallbackBeta = "server-side-fallback-2026-07-01"
 
-    /// Either an API key, or the short-lived token of a Claude sign-in.
-    enum Credential: Sendable {
-        case apiKey(String)
-        case accessToken(String)
-    }
+    static let modelsEndpoint = URL(string: "https://api.anthropic.com/v1/models?limit=1")!
 
-    let credential: Credential
+    let apiKey: String
 
     public init(apiKey: String) {
-        credential = .apiKey(apiKey)
+        self.apiKey = apiKey
     }
 
-    public init(accessToken: String) {
-        credential = .accessToken(accessToken)
+    /// Asks the API something that costs nothing, to find out whether the
+    /// key is accepted. Throws what the API said when it is not.
+    public func verify() async throws {
+        var request = URLRequest(url: Self.modelsEndpoint)
+        request.timeoutInterval = 20
+        request.setValue(apiKey, forHTTPHeaderField: "x-api-key")
+        request.setValue(Self.apiVersion, forHTTPHeaderField: "anthropic-version")
+        let (data, response) = try await URLSession.shared.data(for: request)
+        let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+        guard status == 200 else { throw ClaudeError.http(status: status, message: Self.errorMessage(in: data)) }
     }
 
     /// Sends one user message and returns the model's JSON text.
@@ -114,10 +118,7 @@ public struct ClaudeClient: Sendable {
         request.httpBody = payload
         request.timeoutInterval = 600
         request.setValue("application/json", forHTTPHeaderField: "content-type")
-        switch credential {
-        case .apiKey(let key): request.setValue(key, forHTTPHeaderField: "x-api-key")
-        case .accessToken(let token): request.setValue("Bearer \(token)", forHTTPHeaderField: "authorization")
-        }
+        request.setValue(apiKey, forHTTPHeaderField: "x-api-key")
         request.setValue(Self.apiVersion, forHTTPHeaderField: "anthropic-version")
         if fallback { request.setValue(Self.fallbackBeta, forHTTPHeaderField: "anthropic-beta") }
 

@@ -174,16 +174,17 @@ now; the automatic check can be turned off in **Settings ▸ Updates**.
 
 ### Connecting Claude
 
-TalkSift does not come with access to Claude: each person connects their own.
-There are three ways, all in **Settings ▸ Claude**:
+TalkSift does not come with access to Claude: each person connects their own
+Anthropic API key.
 
-- **Paste an API key.** It is kept in the Keychain.
-- **Sign in** to a Claude Console account in the browser, through Anthropic's
-  `ant` tool. TalkSift stores nothing itself.
-- **Use a secrets manager.** The key then never enters the app.
+- **Paste an API key** in **Settings ▸ Claude**. It is tried on the spot and
+  kept in the Keychain, and an open recording picks it up straight away.
+- **Or use a secrets manager.** The key then never enters the app.
 
-The [guide](GUIDE.md#connecting-claude) has the details of each. With nothing
-connected, conversations are split on long pauses instead.
+A Claude chat plan cannot be signed in to here: Anthropic lets other apps
+connect with an API key only. The [guide](GUIDE.md#connecting-claude) has the
+details. With nothing connected, conversations are split on long pauses
+instead.
 
 ## How it works
 

@@ -104,16 +104,26 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 }
 
 struct SettingsView: View {
+    /// The tab showing. Kept in the model so a button elsewhere in the app
+    /// can open Settings on the tab it is about.
+    static let claudeTab = "claude"
+    @Environment(AppModel.self) private var model
+
     var body: some View {
-        TabView {
+        @Bindable var model = model
+        TabView(selection: $model.settingsTab) {
             GeneralSettings()
                 .tabItem { Label("Clips", systemImage: "scissors") }
+                .tag("clips")
             AutomationSettings()
                 .tabItem { Label("Automation", systemImage: "wand.and.stars") }
+                .tag("automation")
             ClaudeSettings()
                 .tabItem { Label("Claude", systemImage: "sparkles") }
+                .tag(Self.claudeTab)
             UpdateSettings()
                 .tabItem { Label("Updates", systemImage: "arrow.down.circle") }
+                .tag("updates")
         }
         .frame(width: 620)
         .fixedSize(horizontal: false, vertical: true)
@@ -261,143 +271,119 @@ private struct AutomationSettings: View {
     }
 }
 
-/// How the app reaches Claude: a sign-in with a Claude Console account, or
-/// an API key pasted here.
+/// How the app reaches Claude: an API key, pasted here once.
 private struct ClaudeSettings: View {
+    enum KeyCheck: Equatable {
+        case idle
+        case checking
+        case good
+        /// Saved, but the API could not be reached to try it.
+        case unchecked(String)
+        case rejected(String)
+    }
+
+    @Environment(AppModel.self) private var model
     @State private var key = ""
     @State private var access = ClaudeAccess.none
     @State private var hasSavedKey = false
-    @State private var tool: URL?
-    @State private var signedIn = false
-    @State private var looked = false
-    @State private var signingIn: Task<Void, Never>?
-    @State private var signInError: String?
-    @State private var copied = false
+    @State private var check = KeyCheck.idle
 
     var body: some View {
         Form {
-            Section("Sign in with Claude") {
-                if !looked {
-                    ProgressView().controlSize(.small)
-                } else if let tool {
+            Section {
+                Label {
+                    Text(access.summary)
+                } icon: {
+                    Image(systemName: access == .none ? "bolt.slash" : "checkmark.circle.fill")
+                        .foregroundStyle(access == .none ? .orange : .green)
+                }
+                if hasSavedKey {
                     HStack {
-                        Image(systemName: signedIn ? "checkmark.circle.fill" : "person.crop.circle.badge.questionmark")
-                            .foregroundStyle(signedIn ? .green : .secondary)
-                        Text(signedIn ? "Signed in" : "Not signed in")
-                        Spacer()
-                        if signingIn != nil {
-                            ProgressView().controlSize(.small)
-                            Text("Approve in your browser…")
-                                .foregroundStyle(.secondary)
-                            Button("Cancel") {
-                                signingIn?.cancel()
-                                signingIn = nil
-                            }
-                        } else if signedIn {
-                            Button("Sign Out") {
-                                ClaudeSignIn.signOut(tool: tool)
-                                refresh()
-                            }
-                        } else {
-                            Button("Sign In…") { signIn(with: tool) }
-                                .keyboardShortcut(.defaultAction)
-                        }
-                    }
-                    if let signInError {
-                        Text(signInError)
+                        Text(savedNote)
                             .font(.callout)
-                            .foregroundStyle(.red)
+                            .foregroundStyle(.secondary)
+                        Spacer()
+                        Button("Remove Key") {
+                            KeychainStore.write("")
+                            check = .idle
+                            refresh()
+                            model.claudeAccessChanged()
+                        }
                     }
                 } else {
-                    Text("Signing in uses Anthropic's own command-line tool, which keeps the sign-in. Install it with Homebrew in Terminal, then come back here:")
-                        .fixedSize(horizontal: false, vertical: true)
+                    SecureField("API key", text: $key, prompt: Text("sk-ant-…"))
+                        .onSubmit(save)
+                        .disabled(check == .checking)
                     HStack {
-                        Text(ClaudeSignIn.installCommand)
-                            .font(.system(.body, design: .monospaced))
-                            .textSelection(.enabled)
+                        Link("Create a key at platform.claude.com", destination: URL(string: "https://platform.claude.com/settings/keys")!)
+                            .font(.callout)
                         Spacer()
-                        Button(copied ? "Copied" : "Copy") {
-                            NSPasteboard.general.clearContents()
-                            NSPasteboard.general.setString(ClaudeSignIn.installCommand, forType: .string)
-                            copied = true
-                        }
-                        Button("Check Again", action: refresh)
+                        if check == .checking { ProgressView().controlSize(.small) }
+                        Button("Save", action: save)
+                            .keyboardShortcut(.defaultAction)
+                            .disabled(trimmedKey.isEmpty || check == .checking)
                     }
                 }
-                Text("The sign-in is with a Claude Console account (platform.claude.com), which has its own billing and is separate from a claude.ai chat plan. Max, Ultra and Team plans include API credits that can be claimed under Billing in claude.ai's settings.")
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            Section("Or use an API key") {
-                SecureField("Anthropic API key", text: $key, prompt: Text(hasSavedKey ? "Saved" : "sk-ant-…"))
-                    .onSubmit(save)
-                HStack {
-                    Link("Create a key", destination: URL(string: "https://platform.claude.com/settings/keys")!)
+                if case .rejected(let why) = check {
+                    Text(why)
                         .font(.callout)
-                    Spacer()
-                    if hasSavedKey {
-                        Button("Remove") {
-                            KeychainStore.write("")
-                            refresh()
-                        }
-                    }
-                    Button("Save", action: save)
-                        .disabled(key.isEmpty)
+                        .foregroundStyle(.red)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
-                Text("Kept in your Keychain. A saved key is used ahead of a sign-in.")
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-            }
-            Section {
-                Label(access.summary, systemImage: access == .none ? "bolt.slash" : "bolt.fill")
-                    .foregroundStyle(access == .none ? .orange : .primary)
+            } header: {
+                Text("Anthropic API key")
             } footer: {
-                Text("Claude reads the transcript text to find where conversations begin and end, to shortlist clips, and to answer questions about the recording. Audio and video never leave this Mac. Names said aloud are found on this Mac.")
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Claude reads the transcript text to find where conversations begin and end, to shortlist clips, and to answer questions about the recording. Audio and video never leave this Mac. Names said aloud are found on this Mac.")
+                    Text("The key is tried when it is saved and kept in your Keychain. What Claude reads is billed by Anthropic to the key's account. A Claude chat plan cannot be signed in to here: Anthropic lets other apps connect with an API key only. Max, Ultra and Team plans include API credits that can be claimed under Billing in claude.ai's settings.")
+                }
+                .font(.callout)
+                .foregroundStyle(.secondary)
             }
         }
         .formStyle(.grouped)
         .onAppear(perform: refresh)
-        .onDisappear { signingIn?.cancel() }
     }
 
-    private func signIn(with tool: URL) {
-        signInError = nil
-        signingIn = Task {
-            do {
-                try await ClaudeSignIn.signIn(tool: tool) { url in
-                    Task { @MainActor in NSWorkspace.shared.open(url) }
-                }
-            } catch is CancellationError {
-            } catch {
-                signInError = error.localizedDescription
-            }
-            signingIn = nil
-            refresh()
+    private var trimmedKey: String { key.trimmingCharacters(in: .whitespacesAndNewlines) }
+
+    private var savedNote: String {
+        switch check {
+        case .good: return "The key works. It is saved in your Keychain."
+        case .unchecked(let why): return "Saved, but it could not be tried: \(why)"
+        default: return "A key is saved in your Keychain."
         }
     }
 
+    /// Tries the key before keeping it, so a mistyped one is caught here and
+    /// not halfway through an analysis.
     private func save() {
-        guard !key.isEmpty else { return }
-        KeychainStore.write(key)
-        key = ""
-        refresh()
+        let candidate = trimmedKey
+        guard !candidate.isEmpty, check != .checking else { return }
+        check = .checking
+        Task {
+            do {
+                try await ClaudeClient(apiKey: candidate).verify()
+                check = .good
+            } catch let error as ClaudeError {
+                if case .http(let status, _) = error, status == 401 || status == 403 {
+                    check = .rejected("Anthropic did not accept that key. Check that all of it was copied.")
+                    return
+                }
+                check = .unchecked(error.localizedDescription)
+            } catch {
+                check = .unchecked(error.localizedDescription)
+            }
+            KeychainStore.write(candidate)
+            key = ""
+            refresh()
+            model.claudeAccessChanged()
+        }
     }
 
-    /// Looking for the tool and asking it for its status runs it, so this
-    /// happens off the main thread.
     private func refresh() {
         hasSavedKey = KeychainStore.read() != nil
-        Task {
-            let found = await Task.detached { () -> (URL?, Bool, ClaudeAccess) in
-                let tool = ClaudeSignIn.tool()
-                return (tool, tool.map(ClaudeSignIn.isSignedIn) ?? false, ClaudeAccess.resolve())
-            }.value
-            (tool, signedIn, access) = found
-            looked = true
-        }
+        access = ClaudeAccess.resolve()
     }
 }
 

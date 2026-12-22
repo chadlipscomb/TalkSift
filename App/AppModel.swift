@@ -61,6 +61,11 @@ final class AppModel {
     var askError: String?
     /// What is being asked right now, when it was not typed by the user.
     var askNote: String?
+    /// The tab the Settings window shows.
+    var settingsTab = "clips"
+    /// Whether there is a way to reach Claude. Kept here so views need not
+    /// look in the Keychain each time they draw.
+    private(set) var isClaudeConnected = ClaudeAccess.resolve() != .none
     /// Bumped by the menu command to put the cursor in the question field.
     var askFocus = 0
     /// Questions worth asking of every recording.
@@ -240,6 +245,7 @@ final class AppModel {
         self.project = project
         screen = .ready
         exportState = .idle
+        isClaudeConnected = ClaudeAccess.resolve() != .none
         endReview()
         // Park on the first conversation (or the clip asked for) without
         // starting playback: nothing should make noise until the user clicks.
@@ -276,6 +282,29 @@ final class AppModel {
             ProjectStore.save(working, for: url)
             player.pause()
             show(working)
+            // Whatever went wrong before, Claude answered this time: an old
+            // complaint is out of date, and the steps that follow an
+            // analysis can run now if they could not then.
+            if working.conversationSource == .claude {
+                askError = nil
+                runAutoSteps()
+            }
+        }
+    }
+
+    /// A key was saved or removed in Settings. An open recording that had
+    /// to make do without Claude gets what it missed, without being asked.
+    func claudeAccessChanged() {
+        isClaudeConnected = ClaudeAccess.resolve() != .none
+        askError = nil
+        guard isClaudeConnected, screen == .ready, let project else { return }
+        if project.conversationSource == .pauses {
+            // Finding conversations again replaces them, so it only happens
+            // by itself while nothing has been decided about the old ones.
+            let decided = project.kept.union(project.rejected).union(project.exports.keys).union(project.posted.keys)
+            if decided.isDisjoint(with: project.conversations.map(\.id)) { refindConversations() }
+        } else {
+            runAutoSteps()
         }
     }
 
@@ -373,7 +402,9 @@ final class AppModel {
     /// Runs after a fresh analysis; what turns up appears in the list without
     /// moving the selection.
     func runAutoSteps() {
-        guard let project else { return }
+        // With no way to reach Claude there is nothing to try, and the
+        // notice above the list already says so.
+        guard let project, isClaudeConnected else { return }
         let steps = AutoSteps.pending(for: project)
         if !steps.isEmpty { run(steps, showing: false) }
     }
